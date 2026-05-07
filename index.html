@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PopeH Eiei | Design & Arts</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Mitr:wght@200;300;400;500&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+cinzel: ['Cinzel', 'serif'],
+mitr: ['Mitr', 'sans-serif'],
+},
+colors: {
+astro: {
+dark: '#0a0a20', /* ปรับเป็นฟ้าม่วงเข้ม */
+purple: '#1e0b4a',
+light: '#3d1d8a',
+gold: '#a5f3fc', /* เปลี่ยนทองเป็นสีฟ้าสว่าง */
+goldDim: '#7dd3fc',
+text: '#e0e7ff'
+}
+},
+backgroundImage: {
+'night-sky': 'linear-gradient(180deg, #050517 0%, #0c0c2e 40%, #170a3d 80%, #1e0b4a 100%)',
+}
+}
+}
+}
+</script>
+<style>
+body { background-color: #050517; color: #e0e7ff; overflow-x: hidden;}
+.glass-panel {
+background: rgba(15, 15, 45, 0.4);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border: 1px solid rgba(165, 243, 252, 0.15);
+border-radius: 24px;
+box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(61, 29, 138, 0.2);
+transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.glass-panel:hover {
+border-color: rgba(165, 243, 252, 0.5);
+transform: translateY(-4px);
+box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(165, 243, 252, 0.1);
+}
+@keyframes twinkle {
+0%, 100% { opacity: 0.1; transform: scale(0.6) rotate(0deg); }
+50% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+}
+.star { position: absolute; animation: twinkle infinite ease-in-out; fill: #a5f3fc; filter: drop-shadow(0 0 6px rgba(165, 243, 252, 0.8)); }
+.meteor {
+position: absolute; width: 100px; height: 2px;
+background: linear-gradient(90deg, rgba(165,243,252,1) 0%, rgba(165,243,252,0) 100%);
+border-radius: 50%; transform: rotate(-45deg); animation: meteor-shower 8s linear infinite;
+opacity: 0; filter: drop-shadow(0 0 4px #a5f3fc);
+}
+.meteor::before { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; top: -1px; left: 0; box-shadow: 0 0 10px 2px #a5f3fc; }
+@keyframes meteor-shower {
+0% { transform: rotate(-45deg) translateX(-200px); opacity: 1; }
+15% { transform: rotate(-45deg) translateX(400px); opacity: 0; }
+100% { transform: rotate(-45deg) translateX(400px); opacity: 0; }
+}
+.magical-aura { position: absolute; border-radius: 50%; filter: blur(90px); z-index: 0; opacity: 0.35; animation: pulseAura 12s infinite alternate ease-in-out; }
+.aura-purple { background: #312e81; width: 40vw; height: 40vw; top: 10%; left: -10vw; }
+.aura-gold { background: #1e1b4b; width: 30vw; height: 30vw; top: 40%; right: -5vw; }
+@keyframes pulseAura {
+0% { transform: scale(0.9) translate(0, 0); opacity: 0.2; }
+100% { transform: scale(1.2) translate(5%, 5%); opacity: 0.4; }
+}
+@keyframes floatCloud { 0%, 100% { transform: translateX(0) translateY(0); } 50% { transform: translateX(-3%) translateY(2%); } }
+.cloud-bg { animation: floatCloud 25s infinite ease-in-out; }
+.text-gradient-gold {
+background: linear-gradient(135deg, #a5f3fc 0%, #e0e7ff 50%, #7dd3fc 100%);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #050517; }
+::-webkit-scrollbar-thumb { background: #1e1b4b; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a5f3fc; }
+.moon-divider {
+height: 1px; margin: 2rem 0; position: relative;
+background: linear-gradient(90deg, transparent, rgba(165,243,252,0.6), transparent);
+}
+.moon-divider::after {
+content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
+width: 8px; height: 8px; background: #a5f3fc; box-shadow: 0 0 10px #a5f3fc;
+}
+.svg-glow-pink { filter: drop-shadow(0 0 6px rgba(244,114,182,0.7)); }
+.svg-glow-blue { filter: drop-shadow(0 0 6px rgba(96,165,250,0.7)); }
+.svg-glow-yellow { filter: drop-shadow(0 0 6px rgba(165, 243, 252, 0.7)); }
+</style>
+</head>
+<body class="font-mitr antialiased relative min-h-screen flex flex-col items-center">
+<!-- Background Elements -->
+<div class="fixed inset-0 z-0 pointer-events-none bg-night-sky overflow-hidden">
+    <div class="magical-aura aura-purple"></div>
+    <div class="magical-aura aura-gold" style="animation-delay: -5s;"></div>
+    <svg class="absolute top-10 right-[-15%] md:right-5 w-72 md:w-[450px] h-72 md:h-[450px] opacity-[0.2]" viewBox="0 0 100 100">
+        <path d="M50 0 A 50 50 0 1 1 0 50 A 40 40 0 1 0 50 0" fill="#a5f3fc" filter="blur(5px)"></path>
+    </svg>
+    <div class="meteor top-[15%] left-[30%]" style="animation-delay: 2s;"></div>
+    <div class="meteor top-[50%] right-[10%]" style="animation-delay: 5s;"></div>
+    <div class="star top-[10%] left-[15%] w-6 h-6" viewBox="0 0 24 24"><svg viewBox="0 0 24 24"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5L12 0Z"/></svg></div>
+    <div class="absolute bottom-0 left-0 w-full h-[60vh] cloud-bg">
+        <svg viewBox="0 0 1440 320" class="absolute bottom-0 w-full h-full object-cover opacity-40">
+            <path fill="#1e0b4a" d="M0,192L48,181.3C96,171,192,149,288,154.7C384,160,480,192,576,202.7C672,213,768,203,864,176C960,149,1056,107,1152,101.3C1248,96,1344,128,1392,144L1440,160L1440,320L0,320Z"></path>
+        </svg>
+    </div>
+</div>
+
+<main class="relative z-10 w-full max-w-4xl px-4 py-12 md:py-20 flex flex-col gap-10">
+    <!-- Header Section -->
+    <header class="text-center relative mb-6">
+        <h1 class="font-cinzel text-6xl md:text-8xl font-bold tracking-widest text-gradient-gold drop-shadow-lg mb-2 relative inline-flex items-center justify-center">
+            <svg class="absolute -left-10 md:-left-12 -top-4 md:-top-6 w-12 h-12 md:w-16 md:h-16 fill-astro-gold opacity-80 rotate-[-20deg]" viewBox="0 0 24 24">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            </svg>
+            POPEH
+        </h1>
+        <h2 class="font-cinzel text-2xl md:text-3xl text-astro-gold mt-1 italic tracking-wider opacity-90">Eiei</h2>
+        <!-- Badges (ปุ่มกลมเล็กๆ) -->
+        <div class="mt-6 inline-block bg-[#0f0f2d]/60 border border-astro-gold/30 rounded-full px-6 py-2 backdrop-blur-md">
+            <p class="font-mitr text-astro-gold/90 text-lg tracking-wide">✨ ปอเปี๊ยะรับทำป้าย/รับวาดต่างๆ ✨</p>
+        </div>
+    </header>
+
+    <!-- 1. Status Bar & Services -->
+    <section class="glass-panel p-8 relative overflow-hidden">
+        <!-- Status Bar (แถบเช็คคิวงาน) -->
+        <div class="mb-8 p-4 bg-astro-gold/5 border-2 border-dashed border-astro-gold/30 rounded-2xl text-center">
+            <span class="text-astro-gold font-medium">📋 สถานะคิวงาน: ว่าง (พร้อมรับออเดอร์)</span>
+        </div>
+        
+        <div class="flex items-center gap-4 mb-8 justify-center">
+            <h3 class="font-cinzel text-2xl md:text-3xl text-astro-gold font-bold tracking-widest uppercase">Our Services</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+            <div class="flex flex-col items-center justify-center p-6 bg-[#0a0a25]/70 rounded-2xl border border-astro-gold/20 hover:border-astro-gold/50 transition-all group">
+                <span class="text-lg text-astro-text mb-2">ทำป้าย / ออกแบบป้าย</span>
+                <div class="font-cinzel text-xl text-astro-gold font-bold">Design Label</div>
+            </div>
+            <div class="flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#1e0b4a]/90 to-[#0a0a25]/80 rounded-2xl border border-astro-gold/40 hover:border-astro-gold transition-all relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-astro-gold text-astro-dark text-[10px] px-4 py-1.5 font-bold rounded-bl-xl">POPULAR</div>
+                <span class="text-lg text-astro-text mb-2 mt-2">รับวาดรูปต่างๆ</span>
+                <div class="font-cinzel text-xl text-astro-gold font-bold">Drawing Art</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Package & Conditions -->
+    <section class="glass-panel p-8">
+        <div class="flex items-center gap-4 mb-10 justify-center">
+            <h3 class="font-cinzel text-2xl md:text-3xl text-astro-gold font-bold tracking-widest text-center">HOW TO ORDER</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+            <!-- Steps -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-center gap-2 mb-6"><div class="text-center font-cinzel text-xl text-astro-gold tracking-widest font-semibold px-4">ขั้นตอนการสั่ง</div></div>
+                <div class="flex flex-col gap-3">
+                    <div class="bg-[#050517]/70 px-5 py-4 rounded-xl border border-astro-purple">1. เลือกแบบที่อยากได้ / เลือกตูน</div>
+                    <div class="bg-[#050517]/70 px-5 py-4 rounded-xl border border-astro-purple">2. แจ้งโทนสีต่างๆ</div>
+                    <div class="bg-[#050517]/70 px-5 py-4 rounded-xl border border-astro-purple">3. บรีฟงาน + แจ้งข้อความ</div>
+                </div>
+            </div>
+            <!-- Conditions -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-center gap-2 mb-6"><div class="text-center font-cinzel text-xl text-astro-gold tracking-widest font-semibold px-4">เงื่อนไขเวลา</div></div>
+                <div class="flex flex-col gap-3">
+                    <div class="bg-[#050517]/70 px-5 py-4 rounded-xl border border-astro-purple">ปกติรองาน 1 - 2 วัน</div>
+                    <div class="bg-[#1e0b4a]/70 px-5 py-4 rounded-xl border border-pink-500/50">🔥 งานเร่งคูณสองของราคางาน</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Store Rules -->
+    <section class="glass-panel p-8 bg-gradient-to-b from-[#170a3d]/80 to-[#050517]/90 border-astro-gold/30">
+        <div class="flex flex-col items-center text-center">
+            <h3 class="font-cinzel text-3xl text-astro-gold font-bold tracking-widest mb-6">📍 กฎของร้าน 📍</h3>
+            <div class="w-full max-w-xl bg-[#050517]/90 rounded-2xl p-8 border border-astro-gold/20 shadow-xl">
+                <ul class="text-left space-y-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-400">✖</span>
+                        <p>ถ้าโอนเงินแล้วทางร้านไม่คืนเงินทุกกรณีนะคะ</p>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-400">✖</span>
+                        <p>ไม่นำงานไปเจน หรือนำงานทางร้านไปให้ร้านอื่นๆทำตาม</p>
+                    </li>
+                </ul>
+                <div class="moon-divider"></div>
+                <p class="text-sm text-astro-text/60 italic">ขอบคุณที่เลือกใช้บริการ PopeH Eiei ค่ะ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="mt-8 mb-12 flex flex-col items-center justify-center text-center z-20">
+        <p class="font-cinzel text-astro-text/50 text-sm tracking-widest mb-6 uppercase flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-astro-text/30"></span> CONNECT WITH US <span class="w-8 h-[1px] bg-astro-text/30"></span>
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <!-- Facebook Button -->
+            <a href="https://www.facebook.com/share/1LZ2gEv3Du/?mibextid=wwXIfr" target="_blank" class="group relative inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-[#0a0a25]/90 border border-astro-gold/50 rounded-full text-astro-gold hover:bg-astro-gold hover:text-astro-dark transition-all duration-300">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span class="font-cinzel font-bold tracking-widest text-sm">FACEBOOK</span>
+            </a>
+            <!-- Line Button (ใช้โครงสร้างเดิมแก้ Link) -->
+            <a href="https://line.me/ti/p/UJeeQa4zxt" target="_blank" class="group relative inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-[#0a0a25]/90 border border-astro-gold/50 rounded-full text-astro-gold hover:bg-astro-gold hover:text-astro-dark transition-all duration-300">
+                <span class="font-cinzel font-bold tracking-widest text-sm">LINE ID</span>
+            </a>
+        </div>
+        <div class="mt-16 flex flex-col items-center opacity-40">
+            <span class="text-xs font-mitr tracking-widest uppercase">PopeH Eiei Design Store</span>
+        </div>
+    </footer>
+</main>
+</body>
+</html>
